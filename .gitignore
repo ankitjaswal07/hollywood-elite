@@ -1,0 +1,17 @@
+# Staging / scratch
+image-search/
+.scratch/
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Node
+node_modules/
+
+# Old superseded attempts
+hollywood-elite.zip

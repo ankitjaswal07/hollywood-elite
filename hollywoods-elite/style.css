@@ -1,0 +1,26 @@
+/*
+Theme Name:        Hollywood's Elite Escorts
+Theme URI:         https://hollywoodseliteescorts.com/
+Author:            Hollywood's Elite Escorts
+Author URI:        https://hollywoodseliteescorts.com/
+Description:       Premium, editorial WordPress theme for a Los Angeles luxury companion directory. Multi-page classic theme with dynamic profile and location directories, cinematic homepage, blog, accessible forms and a one-click demo content importer. No page builder required.
+Version:           1.0.0
+Requires at least: 6.4
+Tested up to:      6.5
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       hollywoods-elite
+Tags:              custom-menu, custom-logo, featured-images, threaded-comments, translation-ready, blog, one-column, two-columns, left-sidebar, accessibility-ready
+
+Hollywood's Elite Escorts is a classic (non-block) theme. All visual styles live in
+assets/css/main.css (design system + components) and assets/css/responsive.css
+(breakpoints + reduced motion). This file exists to satisfy the WordPress theme
+header requirement and to keep the theme identifiable in the admin.
+
+The theme registers its design tokens (colors, fonts, spacing) in theme.json so the
+block editor and the Customizer palette stay in sync with the CSS custom properties
+defined in assets/css/main.css.
+*/
+
+/* Intentionally minimal: see assets/css/main.css for the design system. */
