@@ -1,0 +1,332 @@
+/* ==========================================================================
+   Hollywood's Elite Escorts — Responsive layer
+   --------------------------------------------------------------------------
+   1. Mobile navigation (≤900px)
+   2. Grid & layout adaptation by breakpoint
+   3. Small screens (≤560px)
+   4. Reduced motion
+   5. Print
+   ========================================================================== */
+
+/* ------------------------------------------ 1. Mobile navigation --------- */
+@media (max-width: 900px) {
+	.he-header {
+		position: sticky;
+	}
+
+	.he-header-inner {
+		position: relative;
+		flex-wrap: nowrap;
+		gap: 0.75rem;
+		min-height: 66px;
+	}
+
+	.he-menu-toggle {
+		display: inline-flex;
+	}
+
+	.he-header-cta {
+		padding: 0.65em 1.1em;
+		font-size: 0.75rem;
+	}
+
+	.he-nav-wrap {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		background-color: rgba(17, 17, 19, 0.98);
+		border-bottom: 1px solid var(--he-color-border);
+		box-shadow: var(--he-shadow);
+		max-height: calc(100vh - 110px);
+		overflow-y: auto;
+		visibility: hidden;
+		opacity: 0;
+		transform: translateY(-8px);
+		pointer-events: none;
+		transition: opacity var(--he-speed) var(--he-ease),
+			transform var(--he-speed) var(--he-ease),
+			visibility var(--he-speed);
+	}
+
+	.he-nav.is-open .he-nav-wrap {
+		visibility: visible;
+		opacity: 1;
+		transform: translateY(0);
+		pointer-events: auto;
+	}
+
+	/* Fallback menu (no assigned menu) follows the same rules. */
+	#primary-menu {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		padding: 0.5rem var(--he-gutter) 1.25rem;
+	}
+
+	.he-nav-wrap .he-menu {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		padding: 0.5rem var(--he-gutter) 1.25rem;
+	}
+
+	.he-menu li,
+	#primary-menu li {
+		border-bottom: 1px solid var(--he-color-border-soft);
+	}
+
+	.he-menu li:last-child,
+	#primary-menu li:last-child {
+		border-bottom: none;
+	}
+
+	.he-menu a,
+	#primary-menu a {
+		padding: 0.95em 0.25em;
+		font-size: 0.95rem;
+		letter-spacing: 0.03em;
+	}
+
+	/* Submenus become inline nested lists (no hover dependency). */
+	.he-menu .sub-menu {
+		position: static;
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		min-width: 0;
+		background: transparent;
+		border: none;
+		box-shadow: none;
+		padding: 0 0 0.6rem 1.1rem;
+	}
+
+	.he-menu .sub-menu a {
+		padding: 0.6em 0.25em;
+		font-size: 0.88rem;
+		color: var(--he-color-text-muted);
+	}
+
+	body.he-menu-open {
+		overflow: hidden;
+	}
+}
+
+/* ------------------------------------------ 2. Layout adaptation --------- */
+@media (max-width: 1080px) {
+	.he-steps {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.he-trust-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.he-footer-main {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.he-footer-brand {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 900px) {
+	.he-profile-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.he-profile-media {
+		max-width: 560px;
+	}
+
+	.he-contact-grid,
+	.he-contact-page {
+		grid-template-columns: 1fr;
+	}
+
+	.he-hero {
+		min-height: clamp(500px, 78vh, 680px);
+	}
+
+	.he-locstrip-list {
+		padding-block: 0.75rem;
+	}
+}
+
+@media (max-width: 720px) {
+	.he-form-row {
+		grid-template-columns: 1fr;
+	}
+
+	.he-result {
+		grid-template-columns: 84px 1fr;
+		gap: 0.9rem;
+	}
+
+	.he-result-thumb img {
+		width: 84px;
+		height: 66px;
+	}
+
+	.he-inline-cta {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.he-post-nav-inner {
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.he-post-nav-next {
+		text-align: left;
+		margin-left: 0;
+	}
+
+	.he-footer-bottom-inner {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+/* ------------------------------------------ 3. Small screens ------------- */
+@media (max-width: 560px) {
+	:root {
+		--he-header-height: 66px;
+	}
+
+	.he-topbar-hours {
+		display: none;
+	}
+
+	.he-header-cta {
+		display: none;
+	}
+
+	.he-wordmark-main {
+		font-size: 1.3rem;
+	}
+
+	.he-stats {
+		flex-direction: column;
+		gap: 1.1rem;
+	}
+
+	.he-stat {
+		border-left: none;
+		padding-inline: 0;
+	}
+
+	.he-grid--profiles {
+		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	}
+
+	.he-grid--locations,
+	.he-grid--articles {
+		grid-template-columns: 1fr;
+	}
+
+	.he-steps,
+	.he-trust-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.he-filters-row {
+		grid-template-columns: 1fr;
+	}
+
+	.he-details-row {
+		grid-template-columns: 1fr;
+		gap: 0.2rem;
+	}
+
+	.he-footer-main {
+		grid-template-columns: 1fr;
+	}
+
+	.he-profile-actions .he-btn,
+	.he-hero-actions .he-btn {
+		width: 100%;
+	}
+
+	.he-hero-actions {
+		flex-direction: column;
+	}
+
+	.he-search-row {
+		flex-direction: column;
+	}
+
+	.he-gallery-thumb {
+		width: 64px;
+		height: 64px;
+	}
+
+	.he-card-body {
+		padding: 0.9rem 0.95rem 1.1rem;
+	}
+
+	.he-quote::before {
+		font-size: 3rem;
+		right: 0.8rem;
+	}
+}
+
+/* ------------------------------------------ 4. Reduced motion ------------ */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	.he-card:hover,
+	.he-step:hover,
+	.he-btn:hover {
+		transform: none;
+	}
+
+	.he-card:hover .he-card-media img {
+		transform: none;
+	}
+}
+
+/* ------------------------------------------ 5. Print --------------------- */
+@media print {
+	body {
+		background: #fff;
+		color: #111;
+	}
+
+	.he-topbar,
+	.he-header,
+	.he-footer,
+	.he-lightbox,
+	.he-filters,
+	.he-hero-actions,
+	.he-inline-cta,
+	.he-locstrip,
+	.he-pagination,
+	.he-post-nav,
+	.skip-link {
+		display: none !important;
+	}
+
+	.he-card,
+	.he-quote,
+	.he-step {
+		border-color: #ccc;
+		break-inside: avoid;
+	}
+
+	a {
+		color: #111;
+	}
+}
